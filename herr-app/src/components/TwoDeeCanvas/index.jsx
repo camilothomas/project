@@ -16,6 +16,10 @@ class TwoDeeCanvas extends React.Component {
     constructor(props) {
         super(props);
         this.canvasRef = React.createRef();
+        this.imageRef = React.createRef();
+        this.image2Ref = React.createRef();
+        this.image3Ref = React.createRef();
+        this.image4Ref = React.createRef();
     }
 
     drawStuff() {
@@ -23,13 +27,13 @@ class TwoDeeCanvas extends React.Component {
         const ctx = canvas.getContext('2d');
         let img;
         if (this.props.imgNumber === "2") {
-            img = this.refs.image2;
+            img = this.image2Ref.current;
         } else if (this.props.imgNumber === "3") {
-            img = this.refs.image3;
+            img = this.image3Ref.current;
         } else if (this.props.imgNumber === "4") {
-            img = this.refs.image4;    
+            img = this.image4Ref.current;    
         } else {
-            img = this.refs.image;
+            img = this.imageRef.current;
         }
         if (this.props.amBlack) {
             ctx.fillStyle = '#EF6C00';
@@ -62,10 +66,10 @@ class TwoDeeCanvas extends React.Component {
                     height="250"
                     ref={this.canvasRef}
                 />
-                <Image ref="image" src={maus} />
-                <Image ref="image2" src={maus2} />
-                <Image ref="image3" src={maus3} />
-                <Image ref="image4" src={penguin}/>
+                <Image ref={this.imageRef} src={maus} />
+                <Image ref={this.image2Ref} src={maus2} />
+                <Image ref={this.image3Ref} src={maus3} />
+                <Image ref={this.image4Ref} src={penguin}/>
             </div>
         );
     }
